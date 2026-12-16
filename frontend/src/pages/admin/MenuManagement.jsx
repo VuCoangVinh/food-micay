@@ -292,13 +292,13 @@ const MenuManagement = () => {
       image: item.image,
       quantity: item.quantity !== null && item.quantity !== undefined ? item.quantity.toString() : ''
     });
-    // Set preview if image is base64
     if (item.image && item.image.startsWith('data:image/')) {
       setImagePreview(item.image);
     } else {
       setImagePreview(null);
     }
     setShowForm(true);
+    setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 50);
   };
 
   const handleDelete = async (id) => {
