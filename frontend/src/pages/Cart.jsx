@@ -2,8 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 
-const SPICY_LABELS = ['', 'Không cay', 'Rất nhẹ', 'Nhẹ', 'Vừa', 'Cay', 'Rất cay', 'Cực cay'];
-const SPICY_COLORS = ['', '#a0aec0', '#d69e2e', '#dd6b20', '#e53e3e', '#c53030', '#9b2c2c', '#742a2a'];
+const SPICY_LABELS  = ['', 'Không cay', 'Rất nhẹ', 'Nhẹ', 'Vừa', 'Cay', 'Rất cay', 'Cực cay'];
+const SPICY_COLORS  = ['', '#a0aec0', '#d69e2e', '#dd6b20', '#e53e3e', '#c53030', '#9b2c2c', '#742a2a'];
+const SPICY_EMOJIS  = ['', '😴', '😊', '😋', '😅', '😰', '🥵', '💀'];
 
 const Cart = () => {
   const { user } = useAuth();
@@ -226,7 +227,7 @@ const Cart = () => {
                     border: `1px solid ${SPICY_COLORS[item.spicyLevel]}44`,
                     marginBottom: '0.4rem'
                   }}>
-                    <span style={{ fontSize: '0.8rem' }}>🌶️</span>
+                    <span style={{ fontSize: '0.9rem' }}>{SPICY_EMOJIS[item.spicyLevel]}</span>
                     <span style={{ fontSize: '0.8rem', fontWeight: '600', color: SPICY_COLORS[item.spicyLevel] }}>
                       Cấp {item.spicyLevel}: {SPICY_LABELS[item.spicyLevel]}
                     </span>

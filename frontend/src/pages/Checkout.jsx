@@ -5,8 +5,9 @@ import { useTable } from '../contexts/TableContext';
 import { CreditCard, Phone, Home } from 'lucide-react';
 import { ordersAPI } from '../services/api.js';
 
-const SPICY_LABELS = ['', 'Không cay', 'Rất nhẹ', 'Nhẹ', 'Vừa', 'Cay', 'Rất cay', 'Cực cay'];
-const SPICY_COLORS = ['', '#a0aec0', '#d69e2e', '#dd6b20', '#e53e3e', '#c53030', '#9b2c2c', '#742a2a'];
+const SPICY_LABELS  = ['', 'Không cay', 'Rất nhẹ', 'Nhẹ', 'Vừa', 'Cay', 'Rất cay', 'Cực cay'];
+const SPICY_COLORS  = ['', '#a0aec0', '#d69e2e', '#dd6b20', '#e53e3e', '#c53030', '#9b2c2c', '#742a2a'];
+const SPICY_EMOJIS  = ['', '😴', '😊', '😋', '😅', '😰', '🥵', '💀'];
 
 const Checkout = () => {
   const { user } = useAuth();
@@ -270,7 +271,7 @@ const Checkout = () => {
                     </p>
                     {item.spicyLevel && (
                       <p style={{ fontSize: '0.8rem', color: SPICY_COLORS[item.spicyLevel], marginBottom: '0.2rem', fontWeight: '600' }}>
-                        🌶️ Cấp {item.spicyLevel}: {SPICY_LABELS[item.spicyLevel]}
+                        {SPICY_EMOJIS[item.spicyLevel]} Cấp {item.spicyLevel}: {SPICY_LABELS[item.spicyLevel]}
                       </p>
                     )}
                     <p style={{ color: '#718096', fontSize: '0.9rem' }}>

@@ -4,13 +4,13 @@ import { menuAPI } from '../services/api.js';
 import { useAuth } from '../contexts/AuthContext';
 
 const SPICY_LEVELS = [
-  { level: 1, label: 'Không cay', color: '#a0aec0', bg: '#f7fafc' },
-  { level: 2, label: 'Rất nhẹ',   color: '#d69e2e', bg: '#fffff0' },
-  { level: 3, label: 'Nhẹ',       color: '#dd6b20', bg: '#fffaf0' },
-  { level: 4, label: 'Vừa',       color: '#e53e3e', bg: '#fff5f5' },
-  { level: 5, label: 'Cay',       color: '#c53030', bg: '#fff5f5' },
-  { level: 6, label: 'Rất cay',   color: '#9b2c2c', bg: '#fff5f5' },
-  { level: 7, label: 'Cực cay',   color: '#742a2a', bg: '#fff5f5' },
+  { level: 1, label: 'Không cay', color: '#a0aec0', bg: '#f7fafc', emoji: '😴' },
+  { level: 2, label: 'Rất nhẹ',   color: '#d69e2e', bg: '#fffff0', emoji: '😊' },
+  { level: 3, label: 'Nhẹ',       color: '#dd6b20', bg: '#fffaf0', emoji: '😋' },
+  { level: 4, label: 'Vừa',       color: '#e53e3e', bg: '#fff5f5', emoji: '😅' },
+  { level: 5, label: 'Cay',       color: '#c53030', bg: '#fff5f5', emoji: '😰' },
+  { level: 6, label: 'Rất cay',   color: '#9b2c2c', bg: '#fff5f5', emoji: '🥵' },
+  { level: 7, label: 'Cực cay',   color: '#742a2a', bg: '#fff5f5', emoji: '💀' },
 ];
 
 const Menu = () => {
@@ -468,14 +468,14 @@ const Menu = () => {
             }}
           >
             <h3 style={{ textAlign: 'center', color: '#2d3748', marginBottom: '0.5rem', fontSize: '1.3rem' }}>
-              🌶️ Chọn Độ Cay
+              🔥 Chọn Độ Cay
             </h3>
             <p style={{ textAlign: 'center', color: '#718096', marginBottom: '1.5rem', fontSize: '0.95rem' }}>
               {pendingItem.name}
             </p>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '0.5rem', marginBottom: '1.5rem' }}>
-              {SPICY_LEVELS.map(({ level, label, color, bg }) => {
+              {SPICY_LEVELS.map(({ level, label, color, bg, emoji }) => {
                 const isSelected = selectedSpicyLevel === level;
                 return (
                   <button
@@ -489,12 +489,11 @@ const Menu = () => {
                       background: isSelected ? bg : 'white',
                       cursor: 'pointer',
                       transition: 'all 0.2s',
-                      boxShadow: isSelected ? `0 4px 12px ${color}44` : 'none'
+                      boxShadow: isSelected ? `0 4px 12px ${color}44` : 'none',
+                      transform: isSelected ? 'scale(1.08)' : 'scale(1)'
                     }}
                   >
-                    <span style={{ fontSize: '1.4rem', lineHeight: 1 }}>
-                      {'🌶️'.repeat(Math.min(level, 4))}{level > 4 ? `+${level - 4}` : ''}
-                    </span>
+                    <span style={{ fontSize: '1.6rem', lineHeight: 1 }}>{emoji}</span>
                     <span style={{
                       fontSize: '0.7rem', fontWeight: '700', color: isSelected ? color : '#718096',
                       lineHeight: 1.2, textAlign: 'center'
