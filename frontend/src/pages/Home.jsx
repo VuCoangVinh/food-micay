@@ -105,39 +105,6 @@ const Home = () => {
 
   }, [searchParams, setTable, tableLoaded]);
 
-  // Add to cart function
-  const addToCart = (item) => {
-    try {
-      // Support both logged in and guest users
-      const user = JSON.parse(localStorage.getItem('user') || 'null');
-      const cartKey = user ? `cart_${user.id}` : 'cart_guest';
-      
-      const cart = JSON.parse(localStorage.getItem(cartKey) || '[]');
-      const existingItem = cart.find(cartItem => cartItem.id === item.id);
-      
-      if (existingItem) {
-        existingItem.quantity += 1;
-      } else {
-        cart.push({
-          ...item,
-          quantity: 1
-        });
-      }
-      
-      localStorage.setItem(cartKey, JSON.stringify(cart));
-      const cartCount = cart.reduce((sum, cartItem) => sum + cartItem.quantity, 0);
-      
-      // Show success message
-      alert(`✅ Đã thêm ${item.name} vào giỏ hàng!`);
-      
-      // Update cart count in header (if exists)
-      window.dispatchEvent(new CustomEvent('cartUpdated', { detail: { count: cartCount } }));
-    } catch (error) {
-      console.error('Error adding to cart:', error);
-      alert('❌ Có lỗi xảy ra khi thêm vào giỏ hàng');
-    }
-  };
-
   const formatPrice = (price) => {
     return new Intl.NumberFormat('vi-VN', {
       style: 'currency',
@@ -206,12 +173,6 @@ const Home = () => {
                   <p>{item.description}</p>
                   <div className="food-card-footer">
                     <span className="price">{formatPrice(item.price)}</span>
-                    <button 
-                      className="add-btn"
-                      onClick={() => addToCart(item)}
-                    >
-                      Thêm vào giỏ
-                    </button>
                   </div>
                 </div>
               </div>
