@@ -2,6 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 
+const SPICY_LABELS = ['', 'Không cay', 'Rất nhẹ', 'Nhẹ', 'Vừa', 'Cay', 'Rất cay', 'Cực cay'];
+const SPICY_COLORS = ['', '#a0aec0', '#d69e2e', '#dd6b20', '#e53e3e', '#c53030', '#9b2c2c', '#742a2a'];
+
 const Cart = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
@@ -74,10 +77,9 @@ const Cart = () => {
     window.dispatchEvent(new CustomEvent('cartUpdated', { detail: { count } }));
   };
 
-  const updateQuantity = (id, newQuantity) => {
-    // Validate quantity
+  const updateQuantity = (id, spicyLevel, newQuantity) => {
     if (newQuantity <= 0) {
-      const updated = cartItems.filter(item => item.id !== id);
+      const updated = cartItems.filter(item => !(item.id === id && (item.spicyLevel ?? 0) === (spicyLevel ?? 0)));
       saveCart(updated);
       setMessage('Đã xóa món ăn khỏi giỏ hàng');
       setTimeout(() => setMessage(''), 2000);
@@ -85,15 +87,17 @@ const Cart = () => {
       setMessage('Số lượng tối đa là 99');
       setTimeout(() => setMessage(''), 2000);
     } else {
-      const updated = cartItems.map(item => 
-        item.id === id ? { ...item, quantity: newQuantity } : item
+      const updated = cartItems.map(item =>
+        item.id === id && (item.spicyLevel ?? 0) === (spicyLevel ?? 0)
+          ? { ...item, quantity: newQuantity }
+          : item
       );
       saveCart(updated);
     }
   };
 
-  const removeItem = (id) => {
-    const updated = cartItems.filter(item => item.id !== id);
+  const removeItem = (id, spicyLevel) => {
+    const updated = cartItems.filter(item => !(item.id === id && (item.spicyLevel ?? 0) === (spicyLevel ?? 0)));
     saveCart(updated);
   };
 
@@ -165,7 +169,7 @@ const Cart = () => {
           )}
           
           {cartItems.map((item) => (
-            <div key={item.id} className="cart-item" style={{
+            <div key={`${item.id}_${item.spicyLevel ?? 0}`} className="cart-item" style={{
               display: 'flex',
               gap: '1.5rem',
               alignItems: 'center',
@@ -205,19 +209,33 @@ const Cart = () => {
                 flex: 1,
                 minWidth: 0
               }}>
-                <h3 style={{ 
-                  marginBottom: '0.5rem', 
-                  fontSize: '1.25rem', 
+                <h3 style={{
+                  marginBottom: '0.5rem',
+                  fontSize: '1.25rem',
                   color: '#2d3748',
                   fontWeight: '700',
                   lineHeight: '1.4'
                 }}>
                   {item.name}
                 </h3>
-                <p style={{ 
-                  fontSize: '1rem', 
-                  color: '#667eea', 
-                  fontWeight: '600', 
+                {item.spicyLevel && (
+                  <div style={{
+                    display: 'inline-flex', alignItems: 'center', gap: '0.3rem',
+                    padding: '0.2rem 0.6rem', borderRadius: '20px',
+                    background: `${SPICY_COLORS[item.spicyLevel]}18`,
+                    border: `1px solid ${SPICY_COLORS[item.spicyLevel]}44`,
+                    marginBottom: '0.4rem'
+                  }}>
+                    <span style={{ fontSize: '0.8rem' }}>🌶️</span>
+                    <span style={{ fontSize: '0.8rem', fontWeight: '600', color: SPICY_COLORS[item.spicyLevel] }}>
+                      Cấp {item.spicyLevel}: {SPICY_LABELS[item.spicyLevel]}
+                    </span>
+                  </div>
+                )}
+                <p style={{
+                  fontSize: '1rem',
+                  color: '#667eea',
+                  fontWeight: '600',
                   marginBottom: '0.25rem'
                 }}>
                   {formatPrice(item.price)} / món
@@ -247,9 +265,9 @@ const Cart = () => {
                   padding: '0.5rem',
                   borderRadius: '12px'
                 }}>
-                <button 
+                <button
                   className="quantity-btn"
-                  onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                  onClick={() => updateQuantity(item.id, item.spicyLevel, item.quantity - 1)}
                     style={{
                       background: 'white',
                       border: '2px solid #e2e8f0',
@@ -287,9 +305,9 @@ const Cart = () => {
                   }}>
                     {item.quantity}
                   </span>
-                <button 
+                <button
                   className="quantity-btn"
-                  onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                  onClick={() => updateQuantity(item.id, item.spicyLevel, item.quantity + 1)}
                     style={{
                       background: 'white',
                       border: '2px solid #e2e8f0',
@@ -321,7 +339,7 @@ const Cart = () => {
                 </div>
                 <button 
                   className="remove-btn"
-                  onClick={() => removeItem(item.id)}
+                  onClick={() => removeItem(item.id, item.spicyLevel)}
                   style={{
                     background: '#ff4757',
                     color: 'white',

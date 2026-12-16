@@ -3,6 +3,16 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { menuAPI } from '../services/api.js';
 import { useAuth } from '../contexts/AuthContext';
 
+const SPICY_LEVELS = [
+  { level: 1, label: 'Không cay', color: '#a0aec0', bg: '#f7fafc' },
+  { level: 2, label: 'Rất nhẹ',   color: '#d69e2e', bg: '#fffff0' },
+  { level: 3, label: 'Nhẹ',       color: '#dd6b20', bg: '#fffaf0' },
+  { level: 4, label: 'Vừa',       color: '#e53e3e', bg: '#fff5f5' },
+  { level: 5, label: 'Cay',       color: '#c53030', bg: '#fff5f5' },
+  { level: 6, label: 'Rất cay',   color: '#9b2c2c', bg: '#fff5f5' },
+  { level: 7, label: 'Cực cay',   color: '#742a2a', bg: '#fff5f5' },
+];
+
 const Menu = () => {
   const { user } = useAuth();
   const [selectedCategory, setSelectedCategory] = useState('all');
@@ -10,7 +20,10 @@ const Menu = () => {
   const [message, setMessage] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
   const [loading, setLoading] = useState(true);
-  const itemsPerPage = 6; // Số món ăn mỗi trang
+  const [showSpicyModal, setShowSpicyModal] = useState(false);
+  const [pendingItem, setPendingItem] = useState(null);
+  const [selectedSpicyLevel, setSelectedSpicyLevel] = useState(1);
+  const itemsPerPage = 6;
 
   // Helper function to get image URL
   const getImageUrl = (imagePath) => {
@@ -79,32 +92,44 @@ const Menu = () => {
 
   const isOutOfStock = (item) => item.quantity !== null && item.quantity !== undefined && item.quantity === 0;
 
-  const addToCart = (item) => {
+  const handleAddToCartClick = (item) => {
     if (isOutOfStock(item)) return;
+    setPendingItem(item);
+    setSelectedSpicyLevel(1);
+    setShowSpicyModal(true);
+  };
+
+  const confirmAddToCart = () => {
+    if (!pendingItem) return;
     try {
       const cartKey = user ? `cart_${user.id}` : 'cart_guest';
       const cart = JSON.parse(localStorage.getItem(cartKey) || '[]');
-      const existingItem = cart.find(cartItem => cartItem.id === item.id);
+      const existingItem = cart.find(
+        cartItem => cartItem.id === pendingItem.id && cartItem.spicyLevel === selectedSpicyLevel
+      );
 
       if (existingItem) {
         existingItem.quantity += 1;
       } else {
         cart.push({
-          ...item,
+          ...pendingItem,
           quantity: 1,
-          image: item.image || 'https://via.placeholder.com/80x80?text=Food'
+          spicyLevel: selectedSpicyLevel,
+          image: pendingItem.image || 'https://via.placeholder.com/80x80?text=Food'
         });
       }
 
       localStorage.setItem(cartKey, JSON.stringify(cart));
       const cartCount = cart.reduce((sum, cartItem) => sum + cartItem.quantity, 0);
       window.dispatchEvent(new CustomEvent('cartUpdated', { detail: { count: cartCount } }));
-      setMessage(`Đã thêm ${item.name} vào giỏ hàng!`);
-      setTimeout(() => setMessage(''), 2000);
+      setMessage(`Đã thêm ${pendingItem.name} (Độ cay ${selectedSpicyLevel}) vào giỏ hàng!`);
+      setTimeout(() => setMessage(''), 2500);
     } catch (error) {
       console.error('Error adding item to cart:', error);
       setLoadError('Không thể thêm món ăn vào giỏ hàng. Vui lòng thử lại.');
     }
+    setShowSpicyModal(false);
+    setPendingItem(null);
   };
 
   const categories = [
@@ -247,7 +272,7 @@ const Menu = () => {
                   <span className="price">{formatPrice(item.price)}</span>
                   <button
                     className="add-btn"
-                    onClick={() => addToCart(item)}
+                    onClick={() => handleAddToCartClick(item)}
                     disabled={outOfStock}
                     style={outOfStock ? {
                       background: '#a0aec0',
@@ -419,6 +444,106 @@ const Menu = () => {
           </div>
         )}
       </div>
+
+      {/* Spicy Level Modal */}
+      {showSpicyModal && pendingItem && (
+        <div
+          onClick={() => setShowSpicyModal(false)}
+          style={{
+            position: 'fixed', inset: 0,
+            background: 'rgba(0,0,0,0.5)',
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            zIndex: 1000, padding: '1rem'
+          }}
+        >
+          <div
+            onClick={e => e.stopPropagation()}
+            style={{
+              background: 'white',
+              borderRadius: '20px',
+              padding: '2rem',
+              width: '100%',
+              maxWidth: '480px',
+              boxShadow: '0 20px 60px rgba(0,0,0,0.3)'
+            }}
+          >
+            <h3 style={{ textAlign: 'center', color: '#2d3748', marginBottom: '0.5rem', fontSize: '1.3rem' }}>
+              🌶️ Chọn Độ Cay
+            </h3>
+            <p style={{ textAlign: 'center', color: '#718096', marginBottom: '1.5rem', fontSize: '0.95rem' }}>
+              {pendingItem.name}
+            </p>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '0.5rem', marginBottom: '1.5rem' }}>
+              {SPICY_LEVELS.map(({ level, label, color, bg }) => {
+                const isSelected = selectedSpicyLevel === level;
+                return (
+                  <button
+                    key={level}
+                    onClick={() => setSelectedSpicyLevel(level)}
+                    style={{
+                      display: 'flex', flexDirection: 'column', alignItems: 'center',
+                      gap: '0.4rem', padding: '0.75rem 0.25rem',
+                      border: `2px solid ${isSelected ? color : '#e2e8f0'}`,
+                      borderRadius: '12px',
+                      background: isSelected ? bg : 'white',
+                      cursor: 'pointer',
+                      transition: 'all 0.2s',
+                      boxShadow: isSelected ? `0 4px 12px ${color}44` : 'none'
+                    }}
+                  >
+                    <span style={{ fontSize: '1.4rem', lineHeight: 1 }}>
+                      {'🌶️'.repeat(Math.min(level, 4))}{level > 4 ? `+${level - 4}` : ''}
+                    </span>
+                    <span style={{
+                      fontSize: '0.7rem', fontWeight: '700', color: isSelected ? color : '#718096',
+                      lineHeight: 1.2, textAlign: 'center'
+                    }}>
+                      {level}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div style={{
+              textAlign: 'center', padding: '0.75rem', borderRadius: '10px',
+              background: SPICY_LEVELS[selectedSpicyLevel - 1].bg,
+              border: `1px solid ${SPICY_LEVELS[selectedSpicyLevel - 1].color}44`,
+              marginBottom: '1.5rem'
+            }}>
+              <span style={{ fontWeight: '700', color: SPICY_LEVELS[selectedSpicyLevel - 1].color }}>
+                Cấp {selectedSpicyLevel}: {SPICY_LEVELS[selectedSpicyLevel - 1].label}
+              </span>
+            </div>
+
+            <div style={{ display: 'flex', gap: '1rem' }}>
+              <button
+                onClick={() => setShowSpicyModal(false)}
+                style={{
+                  flex: 1, padding: '0.85rem', border: '2px solid #e2e8f0',
+                  borderRadius: '10px', background: 'white', color: '#4a5568',
+                  fontWeight: '600', cursor: 'pointer', fontSize: '1rem'
+                }}
+              >
+                Hủy
+              </button>
+              <button
+                onClick={confirmAddToCart}
+                style={{
+                  flex: 2, padding: '0.85rem', border: 'none',
+                  borderRadius: '10px',
+                  background: `linear-gradient(135deg, ${SPICY_LEVELS[selectedSpicyLevel - 1].color}, #ff6b35)`,
+                  color: 'white', fontWeight: '700', cursor: 'pointer', fontSize: '1rem',
+                  boxShadow: `0 4px 12px ${SPICY_LEVELS[selectedSpicyLevel - 1].color}66`
+                }}
+              >
+                Thêm vào giỏ hàng
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

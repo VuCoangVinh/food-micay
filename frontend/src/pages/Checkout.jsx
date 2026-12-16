@@ -5,6 +5,9 @@ import { useTable } from '../contexts/TableContext';
 import { CreditCard, Phone, Users, Home } from 'lucide-react';
 import { ordersAPI } from '../services/api.js';
 
+const SPICY_LABELS = ['', 'Không cay', 'Rất nhẹ', 'Nhẹ', 'Vừa', 'Cay', 'Rất cay', 'Cực cay'];
+const SPICY_COLORS = ['', '#a0aec0', '#d69e2e', '#dd6b20', '#e53e3e', '#c53030', '#9b2c2c', '#742a2a'];
+
 const Checkout = () => {
   const { user } = useAuth();
   const { currentTable } = useTable();
@@ -172,7 +175,7 @@ const Checkout = () => {
         localStorage.setItem('guestOrdersLastAccess', Date.now().toString());
       }
 
-      // Cash payment - chỉ cần tạo order, không cần payment
+      // Cash payment 
       setLoading(false);
       setMessage('Đơn hàng đã được tạo! Đang chuyển đến trang thanh toán thành công...');
 
@@ -265,7 +268,7 @@ const Checkout = () => {
             
             <div style={{ marginBottom: '1.5rem' }}>
               {cartItems.map((item) => (
-                <div key={item.id} style={{
+                <div key={`${item.id}_${item.spicyLevel ?? 0}`} style={{
                   display: 'flex',
                   justifyContent: 'space-between',
                   padding: '1rem 0',
@@ -275,6 +278,11 @@ const Checkout = () => {
                     <p style={{ fontWeight: '600', color: '#2d3748', marginBottom: '0.25rem' }}>
                       {item.name}
                     </p>
+                    {item.spicyLevel && (
+                      <p style={{ fontSize: '0.8rem', color: SPICY_COLORS[item.spicyLevel], marginBottom: '0.2rem', fontWeight: '600' }}>
+                        🌶️ Cấp {item.spicyLevel}: {SPICY_LABELS[item.spicyLevel]}
+                      </p>
+                    )}
                     <p style={{ color: '#718096', fontSize: '0.9rem' }}>
                       {formatPrice(item.price)} x {item.quantity}
                     </p>
