@@ -153,70 +153,70 @@ export const initDatabase = async () => {
         // Mì cay
         {
           name: 'Mì Kim Chi Bạch Tuộc',
-          description: 'Mì cay nhẹ, hương vị hải sản, nước dùng đậm đà vừa miệng.',
+          description: 'Mì nước kim chi chua cay kết hợp bạch tuộc tươi mềm dai, nước dùng hải sản đậm đà hấp dẫn.',
           price: 35000,
           category: 'main',
           image: 'https://micayseoul.com.vn/wp-content/uploads/2024/07/kim-chi-bach-tuot.png'
         },
         {
           name: 'Mì Cay Xúc Xích',
-          description: 'Mì cay vừa, vị cay nồng hòa quyện với nước dùng thơm ngon hấp dẫn.',
+          description: 'Mì nước cay vừa cùng xúc xích chiên vàng thơm giòn, nước dùng đậm đà kích thích vị giác.',
           price: 35000,
           category: 'main',
           image: 'https://micayseoul.com.vn/wp-content/uploads/2025/02/Mi-kim-chi-xuc-xich-trung.png'
         },
         {
           name: 'Mì Cay Đùi Gà',
-          description: 'Mì cay cao cấp, thử thách vị giác với độ cay đậm đà đặc trưng.',
+          description: 'Mì nước cay đậm đà phủ đùi gà mềm thấm vị, nước dùng ngọt xương thơm ngon cho bữa ăn thịnh soạn.',
           price: 45000,
           category: 'main',
           image: 'https://micayseoul.com.vn/wp-content/uploads/2024/07/mi-kim-chi-dui-ga.png'
         },
         {
           name: 'Mì Lẩu Thái Cá',
-          description: 'Mì cay cực kỳ, dành cho tín đồ ăn cay thực thụ, thử thách giới hạn bản thân.',
+          description: 'Mì lẩu kiểu Thái chua cay nồng, kết hợp cá tươi, cà chua và sả, hương vị đặc trưng Đông Nam Á.',
           price: 50000,
           category: 'main',
           image: 'https://micayseoul.com.vn/wp-content/uploads/2024/07/mi-lau-thai-ca-Photoroom.png'
         },
         {
           name: 'Mì Cay Hải Sản',
-          description: 'Mì cay kết hợp tôm tươi, mực và viên cá, nước dùng hải sản đậm đà thơm ngon.',
+          description: 'Mì cay phối hợp tôm tươi, mực và viên cá béo, nước dùng hải sản đậm đà thơm ngon.',
           price: 55000,
           category: 'main',
           image: 'https://micayseoul.com.vn/wp-content/uploads/2024/07/lau-thai-hai-san-Photoroom.png'
         },
         {
           name: 'Mì Cay Sườn Sụn',
-          description: 'Mì cay sườn sụn non giòn',
+          description: 'Mì nước cay đậm đà kết hợp sườn sụn non giòn dai, thịt mềm thấm vị, ăn một lần nhớ mãi.',
           price: 50000,
           category: 'main',
           image: 'https://micayseoul.com.vn/wp-content/uploads/2024/07/mi-lau-thai-suon-sun-Photoroom.png'
         },
         {
-          name: 'Mì Cay Bò Mỹ ',
-          description: 'Mì cay kết hợp kim chi chua cay đặc trưng Hàn Quốc, nước dùng đậm đà kích thích vị giác.',
+          name: 'Mì Cay Bò Mỹ',
+          description: 'Mì cay phủ thịt bò Mỹ nhập khẩu mềm thơm, nước dùng béo ngậy đậm đà cực kỳ hấp dẫn.',
           price: 50000,
           category: 'main',
           image: 'https://micayseoul.com.vn/wp-content/uploads/2024/07/mi-lau-thai-bo-cuon-nam-Photoroom.png'
         },
         {
           name: 'Mì Trộn Bò',
-          description: 'Mì trộn sốt đặc biệt, không nước, quyện đều với tương đen, dầu mè và rau thơm thơm ngon.',
+          description: 'Mì trộn không nước, sốt tương đen quyện thịt bò thái mỏng, thêm dầu mè và rau thơm thơm ngon.',
           price: 40000,
           category: 'main',
           image: 'https://micayseoul.com.vn/wp-content/uploads/2024/07/mi-tron-bo-Photoroom.png'
         },
         {
           name: 'Mì Lẩu Thái',
-          description: 'Mì ăn liền kiểu lẩu Thái chua cay nồng, kèm tôm tươi, nấm và rau sống theo mùa.',
+          description: 'Mì lẩu Thái thập cẩm chua cay nồng, kèm tôm tươi, nấm và rau sống theo mùa, hương vị đặc trưng.',
           price: 55000,
           category: 'main',
           image: 'https://micayseoul.com.vn/wp-content/uploads/2024/07/mi-lau-thai-thap-cam-Photoroom.png'
         },
         {
           name: 'Tokbokki',
-          description: 'Tokbokki cay - bánh gạo Hàn Quốc dai mềm sốt tương ớt gochujang đặc trưng.',
+          description: 'Bánh gạo Hàn Quốc dai mềm trong sốt tương ớt gochujang cay nồng, thêm chả cá và trứng luộc.',
           price: 45000,
           category: 'main',
           image: 'https://micayseoul.com.vn/wp-content/uploads/2024/07/Tokbokki-Photoroom.png'
@@ -224,21 +224,21 @@ export const initDatabase = async () => {
         // Tráng miệng
         {
           name: 'Caramen',
-          description: 'Caramen béo ngậy, lớp caramel vàng óng mịn màng, thưởng thức lạnh.',
+          description: 'Bánh flan mềm mịn béo ngậy, lớp caramel vàng óng thơm ngọt, thưởng thức lạnh giải nhiệt.',
           price: 25000,
           category: 'dessert',
           image: 'https://www.huongnghiepaau.com/wp-content/uploads/2019/01/chiec-banh-flan-caramen-min-mang.jpg'
         },
         {
           name: 'Tào Phớ',
-          description: 'Tào phớ mát lạnh mềm mịn, chan nước đường gừng thơm ngọt thanh mát.',
+          description: 'Tào phớ mát lạnh mềm mịn như lụa, chan nước đường gừng thơm ấm, thanh mát giải nhiệt.',
           price: 20000,
           category: 'dessert',
           image: 'https://abcfood.vn/wp-content/uploads/2024/04/Tao-pho-deo-va-tau-hu-tuoi.png'
         },
         {
           name: 'Chè Đậu Xanh',
-          description: 'Chè đậu xanh nấu mịn với nước cốt dừa béo ngậy, ăn nóng hoặc lạnh đều ngon.',
+          description: 'Chè đậu xanh nấu mịn thơm bùi, chan nước cốt dừa béo ngậy, thưởng thức nóng hoặc lạnh đều ngon.',
           price: 20000,
           category: 'dessert',
           image: 'https://giadinh.mediacdn.vn/296230595582509056/2021/5/19/photo-1-16214175825401269068215.jpg'
@@ -247,30 +247,28 @@ export const initDatabase = async () => {
         // Đồ uống
         {
           name: 'Trà Sữa Trân Châu',
-          description: 'Trà sữa đài loan trân châu đen dẻo dai, có thể tùy chọn mức đường và đá.',
+          description: 'Trà sữa Đài Loan trân châu đen dẻo dai, vị ngọt thanh béo, tùy chọn mức đường và đá theo sở thích.',
           price: 35000,
           category: 'drink',
           image: 'https://cdn.tgdd.vn/Files/2021/08/10/1374160/hoc-2-cach-pha-tra-sua-truyen-thong-thom-ngon-chuan-vi-ai-cung-me-202203031716377004.jpg'
         },
-        
         {
           name: 'Nước Chanh Dây',
-          description: 'Nước chanh dây tươi chua ngọt tự nhiên, không chất bảo quản, giải khát tuyệt vời.',
+          description: 'Nước chanh dây tươi chua ngọt tự nhiên, pha từ trái chanh dây chín, không chất bảo quản, giải khát tuyệt vời.',
           price: 25000,
           category: 'drink',
           image: 'https://cuonviet.food/wp-content/uploads/2024/10/nuoc-ep-chanh-day-cach-lam.jpg'
         },
         {
           name: 'Trà Đào Cam Sả',
-          description: 'Trà đào thơm mát pha cùng cam tươi và sả, thanh mát dễ uống.',
+          description: 'Trà đào thơm mát pha cùng cam tươi vắt và sả tươi, hương vị thanh mát dịu ngọt dễ uống.',
           price: 30000,
           category: 'drink',
           image: 'https://www.huongnghiepaau.com/wp-content/uploads/2017/07/tra-dao-cam-sa-ngot-ngao.jpg'
         },
-        
         {
           name: 'Nước Ép Cam Tươi',
-          description: 'Cam tươi ép nguyên chất không thêm đường, giàu vitamin C bổ dưỡng.',
+          description: 'Cam tươi ép nguyên chất 100%, không thêm đường hay chất bảo quản, giàu vitamin C bổ dưỡng.',
           price: 30000,
           category: 'drink',
           image: 'https://cdn.tgdd.vn/Files/2018/11/27/1134029/cong-dung-cua-nuoc-cam-tuoi-va-cach-bao-quan-nuoc-cam-tot-nhat-6.jpg'
