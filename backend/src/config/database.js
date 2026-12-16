@@ -153,14 +153,14 @@ export const initDatabase = async () => {
         // Mì cay
         {
           name: 'Mì Kim Chi Bạch Tuộc',
-          description: 'Mì, bạch tuộc, kim chi, trứng, hành lá, nước dùng hải sản.',
+          description: 'Mì, bạch tuộc, kim chi, trứng, nước dùng hải sản.',
           price: 35000,
           category: 'main',
           image: 'https://micayseoul.com.vn/wp-content/uploads/2024/07/kim-chi-bach-tuot.png'
         },
         {
           name: 'Mì Cay Xúc Xích',
-          description: 'Mì, xúc xích chiên, trứng, kim chi, hành lá, nước dùng cay.',
+          description: 'Mì, xúc xích chiên, trứng, kim chi, nước dùng cay.',
           price: 35000,
           category: 'main',
           image: 'https://micayseoul.com.vn/wp-content/uploads/2025/02/Mi-kim-chi-xuc-xich-trung.png'
@@ -181,21 +181,21 @@ export const initDatabase = async () => {
         },
         {
           name: 'Mì Cay Hải Sản',
-          description: 'Mì, tôm tươi, mực, viên cá, nấm, hành lá, nước dùng hải sản.',
+          description: 'Mì, tôm tươi, mực, viên cá, nấm, nước dùng hải sản.',
           price: 55000,
           category: 'main',
           image: 'https://micayseoul.com.vn/wp-content/uploads/2024/07/lau-thai-hai-san-Photoroom.png'
         },
         {
           name: 'Mì Cay Sườn Sụn',
-          description: 'Mì, sườn sụn non, trứng, hành lá, nước dùng xương hầm.',
+          description: 'Mì, sườn sụn non, trứng, nước dùng xương hầm.',
           price: 50000,
           category: 'main',
           image: 'https://micayseoul.com.vn/wp-content/uploads/2024/07/mi-lau-thai-suon-sun-Photoroom.png'
         },
         {
           name: 'Mì Cay Bò Mỹ',
-          description: 'Mì, thịt bò Mỹ, nấm, trứng, hành lá, nước dùng bò đậm đà.',
+          description: 'Mì, thịt bò Mỹ, nấm, trứng, nước dùng bò đậm đà.',
           price: 50000,
           category: 'main',
           image: 'https://micayseoul.com.vn/wp-content/uploads/2024/07/mi-lau-thai-bo-cuon-nam-Photoroom.png'
@@ -216,7 +216,7 @@ export const initDatabase = async () => {
         },
         {
           name: 'Tokbokki',
-          description: 'Bánh gạo, chả cá, trứng luộc, hành lá, sốt tương ớt gochujang.',
+          description: 'Bánh gạo, chả cá, trứng luộc, sốt tương ớt gochujang.',
           price: 45000,
           category: 'main',
           image: 'https://micayseoul.com.vn/wp-content/uploads/2024/07/Tokbokki-Photoroom.png'
