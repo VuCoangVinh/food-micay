@@ -431,7 +431,6 @@ const Invoice = ({ order, onClose, showActions = true }) => {
               {(order.table_number || order.tableNumber) && (
                 <p style={{ margin: '0.5rem 0', color: '#4a5568' }}>
                   <strong>Bàn:</strong> {order.table_number || order.tableNumber}
-                  {(order.number_of_guests || order.numberOfGuests) && ` (${order.number_of_guests || order.numberOfGuests} người)`}
                 </p>
               )}
               <p style={{ margin: '0.5rem 0', color: '#4a5568' }}>

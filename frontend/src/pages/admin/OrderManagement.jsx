@@ -579,7 +579,7 @@ const OrderManagement = () => {
                     </h3>
                     {order.tableNumber && (
                       <p style={{ color: '#718096', fontSize: '0.9rem' }}>
-                        Bàn: {order.tableNumber} {order.numberOfGuests && `(${order.numberOfGuests} người)`}
+                        Bàn: {order.tableNumber}
                       </p>
                     )}
                     {order.userPhone && (

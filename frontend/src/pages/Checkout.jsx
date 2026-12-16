@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { useTable } from '../contexts/TableContext';
-import { CreditCard, Phone, Users, Home } from 'lucide-react';
+import { CreditCard, Phone, Home } from 'lucide-react';
 import { ordersAPI } from '../services/api.js';
 
 const SPICY_LABELS = ['', 'Không cay', 'Rất nhẹ', 'Nhẹ', 'Vừa', 'Cay', 'Rất cay', 'Cực cay'];
@@ -19,7 +19,7 @@ const Checkout = () => {
   const [formData, setFormData] = useState({
     phone: '',
     tableNumber: currentTable?.number || '',
-    numberOfGuests: '1',
+
     paymentMethod: 'cash' // Only cash payment
   });
 
@@ -104,14 +104,6 @@ const Checkout = () => {
       return;
     }
 
-    // Validate number of guests
-    const numGuests = parseInt(formData.numberOfGuests);
-    if (isNaN(numGuests) || numGuests < 1 || numGuests > 20) {
-      setMessage('Số khách phải từ 1 đến 20 người');
-      setLoading(false);
-      return;
-    }
-
     // Simulate payment processing
     await new Promise(resolve => setTimeout(resolve, 1000));
 
@@ -127,7 +119,6 @@ const Checkout = () => {
         tableNumber: (/^\d+$/.test(formData.tableNumber.trim())
           ? `Bàn ${formData.tableNumber.trim()}`
           : formData.tableNumber.trim()),
-        numberOfGuests: parseInt(formData.numberOfGuests),
         items: cartItems,
         totalPrice: getTotalPrice(),
         paymentMethod: formData.paymentMethod
@@ -156,7 +147,6 @@ const Checkout = () => {
         userEmail: createdOrder.customer_email || user?.email || null,
         userPhone: createdOrder.customer_phone || formData.phone.trim(),
         tableNumber: createdOrder.table_number || formData.tableNumber.trim(),
-        numberOfGuests: createdOrder.number_of_guests || parseInt(formData.numberOfGuests),
         items: items,
         total: createdOrder.total_price || getTotalPrice(),
         paymentMethod: createdOrder.payment_method || formData.paymentMethod,
@@ -383,7 +373,6 @@ const Checkout = () => {
               {/* Restaurant Table Information */}
               <div style={{ marginBottom: '2rem' }}>
                 <h3 style={{ color: '#2d3748', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <Users size={20} />
                   Thông Tin Đặt Bàn
                 </h3>
                 
@@ -417,8 +406,7 @@ const Checkout = () => {
                   </p>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
-                  <div>
+                <div>
                     <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '600', color: '#4a5568' }}>
                       Số bàn *
                     </label>
@@ -446,31 +434,6 @@ const Checkout = () => {
                       </p>
                     )}
                   </div>
-                  <div>
-                    <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem', fontWeight: '600', color: '#4a5568' }}>
-                      <Users size={16} />
-                      Số khách *
-                    </label>
-                    <select
-                      name="numberOfGuests"
-                      value={formData.numberOfGuests}
-                      onChange={handleInputChange}
-                      required
-                      style={{
-                        width: '100%',
-                        padding: '0.75rem',
-                        border: '2px solid #e2e8f0',
-                        borderRadius: '8px',
-                        fontSize: '1rem',
-                        background: 'white'
-                      }}
-                    >
-                      {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(num => (
-                        <option key={num} value={num}>{num} {num === 1 ? 'người' : 'người'}</option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
               </div>
 
               {/* Payment Method */}

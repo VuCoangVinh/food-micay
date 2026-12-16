@@ -127,7 +127,7 @@ const OrderHistory = () => {
     }
   };
 
-  // Khách không có bàn và không có đơn hàng lưu → hiển thị yêu cầu đăng nhập
+  // Khách không có tài khoản và không có đơn hàng lưu → hiển thị yêu cầu đăng nhập
   if (!user && !currentTable) {
     const hasGuestOrders = (() => {
       try {
@@ -222,7 +222,6 @@ const OrderHistory = () => {
                     {(order.tableNumber || order.table_number) && (
                       <p style={{ color: '#718096', fontSize: '0.9rem' }}>
                         Bàn: {order.tableNumber || order.table_number}
-                        {(order.numberOfGuests || order.number_of_guests) && ` (${order.numberOfGuests || order.number_of_guests} người)`}
                       </p>
                     )}
                     <p style={{ color: '#718096', fontSize: '0.9rem' }}>
