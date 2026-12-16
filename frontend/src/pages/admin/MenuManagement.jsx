@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Plus, Edit, Trash2, Search, Filter, ArrowUpDown, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { menuAPI, uploadAPI } from '../../services/api.js';
 
@@ -51,6 +51,7 @@ const MenuManagement = () => {
     quantity: ''
   });
   const [imagePreview, setImagePreview] = useState(null);
+  const formRef = useRef(null);
 
   const categories = [
     { id: 'main', name: 'Món Chính' },
@@ -298,7 +299,7 @@ const MenuManagement = () => {
       setImagePreview(null);
     }
     setShowForm(true);
-    setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 50);
+    setTimeout(() => formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
   };
 
   const handleDelete = async (id) => {
@@ -489,7 +490,7 @@ const MenuManagement = () => {
         </div>
 
         {showForm && (
-          <div style={{
+          <div ref={formRef} style={{
             background: 'rgba(255, 255, 255, 0.95)',
             borderRadius: '20px',
             padding: '2rem',
