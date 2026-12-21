@@ -1,4 +1,4 @@
-import sqlite3 from 'sqlite3';
+﻿import sqlite3 from 'sqlite3';
 import { promisify } from 'util';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -271,7 +271,7 @@ export const initDatabase = async () => {
           description: 'Cam tươi ép nguyên chất, đá, không thêm đường.',
           price: 30000,
           category: 'drink',
-          image: 'https://images.pexels.com/photos/6414118/pexels-photo-6414118.jpeg?cs=tinysrgb&dpr=1&w=500'
+          image: 'https://karofi.karofi.com/karofi-com/2022/06/uong-nuoc-cam-dung-cach-1.png.webp'
         },
       ];
       
