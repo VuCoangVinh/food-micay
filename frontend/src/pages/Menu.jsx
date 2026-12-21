@@ -268,6 +268,21 @@ const Menu = () => {
               <div className="food-card-content">
                 <h3>{item.name}</h3>
                 <p>{item.description}</p>
+                {item.quantity !== null && item.quantity !== undefined && (
+                  <div style={{
+                    display: 'inline-block',
+                    marginBottom: '0.5rem',
+                    padding: '0.2rem 0.6rem',
+                    borderRadius: '12px',
+                    fontSize: '0.78rem',
+                    fontWeight: '600',
+                    background: item.quantity === 0 ? '#fed7d7' : item.quantity <= 5 ? '#fefcbf' : '#c6f6d5',
+                    color: item.quantity === 0 ? '#c53030' : item.quantity <= 5 ? '#b7791f' : '#276749',
+                    border: `1px solid ${item.quantity === 0 ? '#fc8181' : item.quantity <= 5 ? '#f6e05e' : '#68d391'}`
+                  }}>
+                    {item.quantity === 0 ? '✗ Hết hàng' : `✓ Còn ${item.quantity} suất`}
+                  </div>
+                )}
                 <div className="food-card-footer">
                   <span className="price">{formatPrice(item.price)}</span>
                   <button
