@@ -162,6 +162,15 @@ export const createOrder = async (req, res) => {
       return res.status(500).json({ error: 'Đơn hàng đã được tạo nhưng không thể truy xuất' });
     }
     
+    // Trừ số lượng tồn kho cho từng món trong đơn
+    for (const item of items) {
+      await db.run(
+        `UPDATE menu_items SET quantity = MAX(0, quantity - ?)
+         WHERE id = ? AND quantity IS NOT NULL`,
+        [item.quantity || 1, item.id]
+      );
+    }
+
     // Gửi email xác nhận đơn hàng (async, không chờ)
     if (customerEmail) {
       sendOrderConfirmation({
