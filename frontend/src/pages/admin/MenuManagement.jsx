@@ -102,9 +102,11 @@ const MenuManagement = () => {
         case 'price':
           comparison = a.price - b.price;
           break;
-        case 'category':
-          comparison = a.category.localeCompare(b.category);
+        case 'category': {
+          const categoryOrder = { main: 0, drink: 1, dessert: 2 };
+          comparison = (categoryOrder[a.category] ?? 99) - (categoryOrder[b.category] ?? 99);
           break;
+        }
         default:
           comparison = 0;
       }
