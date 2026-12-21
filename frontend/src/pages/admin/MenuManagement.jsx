@@ -484,7 +484,7 @@ const MenuManagement = () => {
                 color: '#667eea'
               }}
             >
-              {sortOrder === 'asc' ? '↑' : '↓'}
+              {sortOrder === 'asc' ? '↓' : '↑'}
             </button>
           </div>
         </div>
