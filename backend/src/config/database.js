@@ -250,7 +250,7 @@ export const initDatabase = async () => {
           description: 'Trà đen, sữa tươi, trân châu đen, đường, đá.',
           price: 35000,
           category: 'drink',
-          image: 'https://cdn.tgdd.vn/Files/2021/08/10/1374160/hoc-2-cach-pha-tra-sua-truyen-thong-thom-ngon-chuan-vi-ai-cung-me-202203031716377004.jpg'
+          image: 'https://images.pexels.com/photos/12666754/pexels-photo-12666754.jpeg?cs=tinysrgb&dpr=1&w=500'
         },
         {
           name: 'Nước Chanh Dây',
@@ -271,7 +271,7 @@ export const initDatabase = async () => {
           description: 'Cam tươi ép nguyên chất, đá, không thêm đường.',
           price: 30000,
           category: 'drink',
-          image: 'https://cdn.tgdd.vn/Files/2018/11/27/1134029/cong-dung-cua-nuoc-cam-tuoi-va-cach-bao-quan-nuoc-cam-tot-nhat-6.jpg'
+          image: 'https://images.pexels.com/photos/6414118/pexels-photo-6414118.jpeg?cs=tinysrgb&dpr=1&w=500'
         },
       ];
       
