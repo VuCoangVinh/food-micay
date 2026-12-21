@@ -9,7 +9,7 @@ const MenuManagement = () => {
   const [editingItem, setEditingItem] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
-  const [sortBy, setSortBy] = useState('name'); // name, price, category
+  const [sortBy, setSortBy] = useState('category'); // name, price, category
   const [sortOrder, setSortOrder] = useState('asc'); // asc, desc
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
