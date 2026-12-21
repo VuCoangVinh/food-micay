@@ -88,6 +88,18 @@ const Cart = () => {
       setMessage('Số lượng tối đa là 99');
       setTimeout(() => setMessage(''), 2000);
     } else {
+      // Kiểm tra tồn kho
+      const targetItem = cartItems.find(item => item.id === id && (item.spicyLevel ?? 0) === (spicyLevel ?? 0));
+      if (targetItem && targetItem.stockQuantity !== null && targetItem.stockQuantity !== undefined) {
+        const otherQty = cartItems
+          .filter(item => item.id === id && (item.spicyLevel ?? 0) !== (spicyLevel ?? 0))
+          .reduce((sum, item) => sum + item.quantity, 0);
+        if (otherQty + newQuantity > targetItem.stockQuantity) {
+          setMessage(`Chỉ còn ${targetItem.stockQuantity} suất trong kho!`);
+          setTimeout(() => setMessage(''), 2500);
+          return;
+        }
+      }
       const updated = cartItems.map(item =>
         item.id === id && (item.spicyLevel ?? 0) === (spicyLevel ?? 0)
           ? { ...item, quantity: newQuantity }

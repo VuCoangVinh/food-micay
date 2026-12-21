@@ -120,6 +120,24 @@ export const createOrder = async (req, res) => {
     // customerName is optional, use default if not provided
     const finalCustomerName = customerName && customerName.trim() ? customerName.trim() : 'Khách hàng';
 
+    // Kiểm tra tồn kho trước khi tạo đơn
+    const parsedItems = typeof items === 'string' ? JSON.parse(items) : items;
+    // Gom tổng số lượng mỗi món (nhiều độ cay → cùng id)
+    const qtyMap = {};
+    for (const item of parsedItems) {
+      qtyMap[item.id] = (qtyMap[item.id] || 0) + (item.quantity || 1);
+    }
+    for (const [menuItemId, orderedQty] of Object.entries(qtyMap)) {
+      const menuItem = await db.get('SELECT name, quantity FROM menu_items WHERE id = ?', [menuItemId]);
+      if (menuItem && menuItem.quantity !== null && menuItem.quantity !== undefined) {
+        if (orderedQty > menuItem.quantity) {
+          return res.status(400).json({
+            error: `Món "${menuItem.name}" chỉ còn ${menuItem.quantity} suất trong kho`
+          });
+        }
+      }
+    }
+
     // Validate and prepare items JSON
     let itemsJson;
     try {

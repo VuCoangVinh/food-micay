@@ -104,6 +104,21 @@ const Menu = () => {
     try {
       const cartKey = user ? `cart_${user.id}` : 'cart_guest';
       const cart = JSON.parse(localStorage.getItem(cartKey) || '[]');
+
+      // Kiểm tra tồn kho: tổng số lượng trong giỏ (mọi độ cay) không vượt stock
+      if (pendingItem.quantity !== null && pendingItem.quantity !== undefined) {
+        const totalInCart = cart
+          .filter(cartItem => cartItem.id === pendingItem.id)
+          .reduce((sum, cartItem) => sum + cartItem.quantity, 0);
+        if (totalInCart >= pendingItem.quantity) {
+          setMessage(`Chỉ còn ${pendingItem.quantity} suất trong kho, không thể thêm!`);
+          setTimeout(() => setMessage(''), 3000);
+          setShowSpicyModal(false);
+          setPendingItem(null);
+          return;
+        }
+      }
+
       const existingItem = cart.find(
         cartItem => cartItem.id === pendingItem.id && cartItem.spicyLevel === selectedSpicyLevel
       );
@@ -115,6 +130,7 @@ const Menu = () => {
           ...pendingItem,
           quantity: 1,
           spicyLevel: selectedSpicyLevel,
+          stockQuantity: pendingItem.quantity ?? null,
           image: pendingItem.image || 'https://via.placeholder.com/80x80?text=Food'
         });
       }
